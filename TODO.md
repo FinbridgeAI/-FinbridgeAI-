@@ -23,6 +23,7 @@
 - [ ] Confirm production host/domain/DNS separately; no Hostinger/DNS deployment has occurred.
 
 ## GitHub and release
-- [ ] Existing target is `FinbridgeAI/-FinbridgeAI-`, public, branch `main`; the supplied archive contained only a README. Do not push code to this public repo until the owner confirms the exact public payload.
-- [ ] GitHub connector access is available, but the current project remains Manus-managed. The managed GitHub switch creates a new private repository and cannot adopt this public repo; a requested public backup push is separate from switching canonical repository.
-- [ ] Do not claim the public GitHub push, production deployment or real backend activation until each is independently confirmed and verified.
+- [x] User-requested code source was pushed to the existing public `FinbridgeAI/-FinbridgeAI-` repository, branch `main`, commit `032cda672ea94d6931b58a1b053b0c46aa20c746`; the prior README-only history was preserved.
+- [x] Confirmed the repository tree contains the bilingual HTML, API server, PostgreSQL migration and test suite; a source scan found no secret patterns.
+- [ ] The project remains Manus-managed. The managed GitHub switch creates a new private repository and cannot adopt this public repo; publishing source to the public repo does not switch the canonical repository or host the running website.
+- [ ] Do not claim production deployment or real enquiry activation until infrastructure, notices, database, key custody, shared rate control, operational access and user approval are independently verified.

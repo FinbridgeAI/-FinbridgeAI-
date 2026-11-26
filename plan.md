@@ -18,7 +18,7 @@ The project schema is PostgreSQL; the platform managed DB is MySQL-compatible. D
 
 Enabling WebDev's server capability is one-way. Do not enable it or publish a container until the user has acknowledged that change. Do not enable real enquiry collection until Türkiye-qualified counsel/security reviewers approve notice copy/translation, controller details, legal basis, retention, data location/transfers, processor terms, operational review access and deletion. Use synthetic data for all non-production verification. Hostinger/DNS is a separate future launch step.
 
-The supplied GitHub ZIP contained only a README. The project remains Manus-managed. The managed switch creates a new private repository and cannot adopt the supplied public repository. A separate push to the public repository is a distinct, explicitly confirmed public publication; do not push until the exact files and public destination are confirmed.
+The supplied GitHub ZIP contained only a README. The project remains Manus-managed. The managed switch creates a new private repository and cannot adopt the supplied public repository. The user explicitly requested publishing the code to `FinbridgeAI/-FinbridgeAI-`; the website source was pushed to that existing public repository on `main` (verified at commit `032cda672ea94d6931b58a1b053b0c46aa20c746`). This is source publication only: it neither switches the project’s canonical repository nor enables or deploys the backend.
 
 ## Project structure
 
@@ -32,4 +32,4 @@ The supplied GitHub ZIP contained only a README. The project remains Manus-manag
 
 ## Status
 
-The bilingual site now has an active email contact link and the form is wired to the same-origin API, but both UI and API remain closed unless the server policy endpoint reports approved collection. The API source is not a live backend until the one-way server capability, deployment routing and external PostgreSQL/KMS/privacy/operations gates are configured. Do not claim backend, GitHub, production or custom-domain deployment as complete before verification.
+The bilingual site now has an active email contact link and the form is wired to the same-origin API, but both UI and API remain closed unless the server policy endpoint reports approved collection. The API source is not live until the one-way server capability, deployment routing and external PostgreSQL/key/privacy/operations gates are configured. Do not claim production or custom-domain deployment as complete before verification.
