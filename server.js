@@ -39,10 +39,13 @@ function rateLimited(req, key) {
   const now = Date.now();
   const current = rateBuckets.get(key);
   if (!current || current.startedAt < now - 15 * 60 * 1000) {
-    rateBuckets.set(key, { startedAt: now, count: 1 });
-    if (rateBuckets.size > 5000) {
-      for (const [k, value] of rateBuckets) if (value.startedAt < now - 15 * 60 * 1000) rateBuckets.delete(k);
+    if (rateBuckets.size >= 5000) {
+      for (const [bucketKey, value] of rateBuckets) {
+        if (value.startedAt < now - 15 * 60 * 1000) rateBuckets.delete(bucketKey);
+      }
+      if (rateBuckets.size >= 5000) return true;
     }
+    rateBuckets.set(key, { startedAt: now, count: 1 });
     return false;
   }
   current.count += 1;
@@ -105,6 +108,11 @@ app.post('/api/enquiries', async (req, res) => {
 });
 
 app.use(express.static(publicDir, { extensions: ['html'], index: 'index.html', dotfiles: 'deny', fallthrough: true, maxAge: '5m' }));
+app.use('/api', (error, _req, res, next) => {
+  if (res.headersSent) return next(error);
+  const status = error && error.type === 'entity.too.large' ? 413 : 400;
+  return res.status(status).json({ status: 'invalid_request' });
+});
 app.use((req, res) => {
   if (req.path === '/tr') return res.redirect(308, '/tr/');
   return res.status(404).type('text/plain').send('Not found');

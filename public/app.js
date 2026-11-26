@@ -91,6 +91,7 @@
     const status = $('pilotStatus');
     let accepting = false;
     let noticeReceipt = null;
+    let idempotencyKey = null;
     fetch(`/api/enquiries/status?locale=${tr ? 'tr' : 'en'}`, { headers: { Accept: 'application/json' }, cache: 'no-store' })
       .then((response) => response.ok ? response.json() : null)
       .then((result) => {
@@ -118,18 +119,20 @@
       if (!accepting) { status.textContent = labels.closed; return; }
       submitButton.disabled = true;
       status.textContent = '';
+      if (!idempotencyKey) idempotencyKey = crypto.randomUUID();
       const email = pilotForm.elements.email.value;
       const organization = pilotForm.elements.organization.value;
       const website = pilotForm.elements.website.value;
       try {
         const response = await fetch('/api/enquiries', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': crypto.randomUUID() },
+          headers: { 'Content-Type': 'application/json', 'Idempotency-Key': idempotencyKey },
           body: JSON.stringify({ email, organization, website, locale: tr ? 'tr' : 'en', noticeReceipt })
         });
         if (response.status === 202) {
           status.textContent = labels.received;
           pilotForm.reset();
+          idempotencyKey = null;
         } else {
           status.textContent = response.status === 503 || response.status === 429 ? labels.closed : labels.failed;
         }

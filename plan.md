@@ -16,9 +16,9 @@ The implemented in-process rate limiter is only defense-in-depth. It is not shar
 
 The project schema is PostgreSQL; the platform managed DB is MySQL-compatible. Do not silently substitute MySQL or execute the PostgreSQL migration there. Use a user-selected external managed PostgreSQL service and a restricted runtime DB role. Do not request, invent or commit database or crypto secrets. Use protected input only after providers, region, runtime and data-flow choices are agreed.
 
-Enabling WebDev's server capability is one-way. Do not enable it or publish a container until the user has acknowledged that change. Do not enable real enquiry collection until Türkiye-qualified counsel/security reviewers approve notice copy/translation, controller details, legal basis, retention, data location/transfers, processor terms, operational review access and deletion. Use synthetic data for all non-production verification. Hostinger/DNS is a separate future launch step.
+WebDev's one-way server capability was enabled after the user explicitly approved server-only operation; managed database remains off. The Node Preview health check succeeds on the configured port. No production container/deployment has been configured. Real enquiry collection must remain off until Türkiye-qualified counsel/security reviewers approve notice copy/translation, controller details, legal basis, retention, data location/transfers, processor terms, operational review access and deletion. Use synthetic data for all non-production verification. Hostinger/DNS is a separate future launch step.
 
-The supplied GitHub ZIP contained only a README. The project remains Manus-managed. The managed switch creates a new private repository and cannot adopt the supplied public repository. The user explicitly requested publishing the code to `FinbridgeAI/-FinbridgeAI-`; the website source was pushed to that existing public repository on `main` (verified at commit `032cda672ea94d6931b58a1b053b0c46aa20c746`). This is source publication only: it neither switches the project’s canonical repository nor enables or deploys the backend.
+The supplied GitHub ZIP contained only a README. The project remains Manus-managed. The managed switch creates a new private repository and cannot adopt the supplied public repository. The user explicitly requested publishing the code to `FinbridgeAI/-FinbridgeAI-`; the bilingual website and API source are on that existing public repository's `main` branch. This is source publication only: it neither switches the project’s canonical repository nor deploys the backend.
 
 ## Project structure
 
@@ -32,4 +32,4 @@ The supplied GitHub ZIP contained only a README. The project remains Manus-manag
 
 ## Status
 
-The bilingual site now has an active email contact link and the form is wired to the same-origin API, but both UI and API remain closed unless the server policy endpoint reports approved collection. The API source is not live until the one-way server capability, deployment routing and external PostgreSQL/key/privacy/operations gates are configured. Do not claim production or custom-domain deployment as complete before verification.
+The bilingual site has an active email contact link, and the API is running in Node Preview; its status reports collection disabled and POST returns 503. There is no PostgreSQL, KMS/key custody, approved notice, production routing/container, or custom-domain deployment configured. Do not describe the form as accepting enquiries or claim production deployment.

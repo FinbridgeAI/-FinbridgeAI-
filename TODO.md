@@ -11,7 +11,7 @@
 - [x] Form client is wired to `/api/enquiries`; it remains disabled in the current static preview because the API reports collection closed.
 
 ## Still gated / not live
-- [ ] Obtain explicit user acknowledgement before enabling the one-way WebDev server capability; then configure the Node Preview server and health route.
+- [x] User explicitly approved enabling the one-way WebDev server capability with database off and no production collection; enabled it and configured `npm start` on the existing Preview port. Health/status route smoke checks pass.
 - [ ] Choose external PostgreSQL provider/region and provision a restricted API role and TLS; do not substitute the platform's MySQL database for PostgreSQL.
 - [ ] Configure an approved KMS/encryption-key custody and rotation process, separate keyed HMAC material, database backup/restore and deletion operations through protected secrets; never commit values.
 - [ ] Implement and verify a shared/edge or durable database rate limiter and trusted-proxy client address handling; the current process-local limiter is not production-grade across instances.
@@ -23,7 +23,7 @@
 - [ ] Confirm production host/domain/DNS separately; no Hostinger/DNS deployment has occurred.
 
 ## GitHub and release
-- [x] User-requested code source was pushed to the existing public `FinbridgeAI/-FinbridgeAI-` repository, branch `main`, commit `032cda672ea94d6931b58a1b053b0c46aa20c746`; the prior README-only history was preserved.
+- [x] User-requested website/API source was pushed to the existing public `FinbridgeAI/-FinbridgeAI-` repository, branch `main`; the prior README-only history was preserved.
 - [x] Confirmed the repository tree contains the bilingual HTML, API server, PostgreSQL migration and test suite; a source scan found no secret patterns.
-- [ ] The project remains Manus-managed. The managed GitHub switch creates a new private repository and cannot adopt this public repo; publishing source to the public repo does not switch the canonical repository or host the running website.
+- [x] The project remains Manus-managed. The managed GitHub switch creates a new private repository and cannot adopt this public repo; publishing source to the public repo does not switch the canonical repository or host the running website.
 - [ ] Do not claim production deployment or real enquiry activation until infrastructure, notices, database, key custody, shared rate control, operational access and user approval are independently verified.
